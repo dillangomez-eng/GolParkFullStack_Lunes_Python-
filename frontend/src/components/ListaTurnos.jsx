@@ -1,13 +1,12 @@
-import { turnos } from "../data/turnos.js";
-import TarjetaTurno from "./TarjetaTurno.jsx";
- 
 
-function ListaTurnos({ turno, onReservar }) {
+import TarjetaTurno from "./TarjetaTurno.jsx";
+
+function ListaTurnos({ turnos = [], onReservar }) {
   return (
     <section className="flex flex-wrap gap-4">
       {turnos.map((turno) => (
         <TarjetaTurno
-          key={turnos.id}
+          key={turno.id}
           turno={turno}
           onReservar={onReservar}
         />

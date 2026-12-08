@@ -8,6 +8,39 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- #region agent log -->
+    <script>
+      (async () => {
+        const paths = [
+          "/src/services/turnoService.js",
+          "/src/services/turnosService.js",
+          "/src/services/TurnoService.js",
+        ];
+        const results = {};
+        for (const p of paths) {
+          try {
+            const r = await fetch(p, { method: "GET" });
+            results[p] = r.status;
+          } catch (e) {
+            results[p] = String(e);
+          }
+        }
+        fetch("http://127.0.0.1:7924/ingest/098830cf-bad0-4549-9a36-97331e670eb8", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "143226" },
+          body: JSON.stringify({
+            sessionId: "143226",
+            runId: "pre-fix",
+            hypothesisId: "A-B-E",
+            location: "index.html:probe",
+            message: "estado HTTP de candidatos del servicio de turnos",
+            data: results,
+            timestamp: Date.now(),
+          }),
+        }).catch(() => {});
+      })();
+    </script>
+    <!-- #endregion -->
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
